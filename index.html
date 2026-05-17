@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Sistema - Dark Mode</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #282c34; /* Fondo oscuro */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #abb2bf; /* Color de texto claro */
+        }
+        .login-container {
+            background: #3a3f4b; /* Contenedor más oscuro */
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra para modo oscuro */
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        h2 {
+            color: #e0e0e0; /* Título claro */
+            margin-bottom: 1.5rem;
+        }
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #c0c0c0; /* Etiqueta clara */
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #444a56; /* Fondo de input oscuro */
+            border: 1px solid #555c6b; /* Borde de input oscuro */
+            color: #e0e0e0; /* Texto de input claro */
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            background-color: #1877f2;
+            border: none; /* Sin borde */
+            color: white;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #166fe5;
+        }
+        .error-msg {
+            color: #ffcccc; /* Rojo claro para texto */
+            background: #8b0000; /* Fondo rojo oscuro */
+            padding: 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            border: 1px solid #cc0000;
+        }
+        .success-msg {
+            color: #ccffcc; /* Verde claro para texto */
+            background: #006400; /* Fondo verde oscuro */
+            padding: 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            border: 1px solid #008000;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Iniciar Sesión</h2>
+        
+        <!-- El div de error se puede activar vía URL o JS si es necesario -->
+        <div id="status-message"></div>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label for="user">Nombre de Usuario</label>
+                <input type="text" id="user" name="user" required placeholder="Ej: user_01">
+            </div>
+            <div class="input-group">
+                <label for="pass">Contraseña</label>
+                <input type="password" id="pass" name="pass" required placeholder="••••••••">
+            </div>
+            <button type="submit">Autenticar</button>
+        </form>
+        <p style="font-size: 0.75rem; color: #999; margin-top: 1.5rem;">
+            Sistema restringido. Solo cuentas autorizadas.
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const statusDiv = document.getElementById('status-message');
+            
+            try {
+                const response = await fetch('logic.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    statusDiv.innerHTML = '<div class="success-msg">Validado</div>';
+                } else {
+                    statusDiv.innerHTML = '<div class="error-msg">Invalido</div>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<div class="error-msg">Error de conexión</div>';
+            }
+        });
+    </script>
+</body>
+</html>
